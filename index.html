@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FileSure helps analyze and decode Indian Corporate Identification Numbers (CIN) and LLP Identification Numbers (LLPIN).">
+    <meta name="theme-color" content="#071b3c">
+    <title>FileSure | CIN & LLPIN Intelligence</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="#">
+            <span class="brand-icon">✓</span>
+            <span>
+                <strong>FileSure</strong>
+                <small>VALIDATE · DECODE · ANALYZE</small>
+            </span>
+        </a>
+
+        <nav class="navigation">
+            <a href="#home" class="active">Home</a>
+            <a href="#checker">CIN Checker</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-tag">INDIA <span>●</span></div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    CORPORATE IDENTIFIER INTELLIGENCE
+                </div>
+
+                <h1>Understand company identifiers.<br>
+                    <span>Make better decisions.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Analyze CIN and LLPIN formats, decode company information
+                    and identify structural errors through one simple interface.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#checker" class="primary-link">Start checking <span>→</span></a>
+                    <a href="#features" class="secondary-link">Explore features</a>
+                </div>
+
+                <div class="hero-trust">
+                    <span>✓</span> Multi-input analysis
+                    <span>✓</span> Instant format feedback
+                    <span>✓</span> CSV export
+                </div>
+            </div>
+
+            <div class="hero-art" aria-label="Decorative corporate security illustration">
+                <div class="art-orbit orbit-one"></div>
+                <div class="art-orbit orbit-two"></div>
+
+                <div class="art-card">
+                    <div class="art-card-top">
+                        <span class="art-shield">✓</span>
+                        <span class="art-status">FORMAT ANALYSIS</span>
+                    </div>
+
+                    <div class="art-building">
+                        <div class="building-roof"></div>
+                        <div class="building-columns">
+                            <i></i><i></i><i></i><i></i>
+                        </div>
+                        <div class="building-base"></div>
+                    </div>
+
+                    <div class="art-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="art-check">
+                        <span>✓</span>
+                        <div>
+                            <strong>Structure analyzed</strong>
+                            <small>CIN / LLPIN format</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-chip chip-top">CIN</div>
+                <div class="floating-chip chip-bottom">LLPIN</div>
+                <div class="art-glow"></div>
+            </div>
+        </section>
+
+        <section class="checker-section" id="checker">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">IDENTIFIER WORKSPACE</span>
+                    <h2>Company Identifier Checker</h2>
+                    <p>Enter one or multiple identifiers to analyze their format.</p>
+                </div>
+                <div class="workspace-label"><span></span> Ready to analyze</div>
+            </div>
+
+            <div class="workspace">
+                <section class="input-panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon">⌕</div>
+                        <div>
+                            <h3>Enter identifiers</h3>
+                            <p>Paste CIN or LLPIN numbers below</p>
+                        </div>
+                    </div>
+
+                    <div class="input-area">
+                        <label for="identifiers">IDENTIFIER INPUT</label>
+                        <textarea
+                            id="identifiers"
+                            spellcheck="false"
+                            placeholder="Enter one identifier per line&#10;&#10;Example:&#10;L17110MH1973PLC019786&#10;U72900KA2020PTC134567&#10;AAA-1234"
+                        ></textarea>
+
+                        <div class="input-meta">
+                            <span>Separate multiple entries with new lines</span>
+                            <strong id="inputCount">0 identifiers</strong>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="checkBtn" class="primary-button">
+                            <span>⌕</span> Analyze identifiers
+                        </button>
+                        <button id="clearBtn" class="outline-button">Clear</button>
+                        <button id="sampleBtn" class="outline-button">Try sample data</button>
+                    </div>
+
+                    <div id="message" class="message" role="status" aria-live="polite">
+                        Enter identifiers to begin your analysis.
+                    </div>
+
+                    <div class="format-guide">
+                        <div class="guide-icon">i</div>
+                        <div>
+                            <strong>Supported identifier formats</strong>
+                            <p>CIN: 21 characters · LLPIN: 3 letters, hyphen, 4 digits</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="results-panel" id="resultsSection">
+                    <div class="results-top">
+                        <div>
+                            <span class="section-kicker">ANALYSIS REPORT</span>
+                            <h3>Analysis results</h3>
+                            <p id="resultSummary">Your results will appear here.</p>
+                        </div>
+
+                        <button id="exportBtn" class="export-button">
+                            <span>↓</span> Export CSV
+                        </button>
+                    </div>
+
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>IDENTIFIER</th>
+                                    <th>VALIDATION</th>
+                                    <th>ENTITY</th>
+                                    <th>LISTING</th>
+                                    <th>STATE</th>
+                                    <th>YEAR</th>
+                                    <th>COMPANY TYPE</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="disclaimer">
+                        <span>ⓘ</span>
+                        Format validation only. MCA registration and listing status
+                        are not independently verified.
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="features-section" id="features">
+            <div class="section-heading centered">
+                <span class="section-kicker">BUILT FOR CLARITY</span>
+                <h2>Everything you need in one workspace</h2>
+                <p>Simple tools that make identifier analysis easier to understand.</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div class="feature-icon blue">✓</div>
+                    <h3>Format validation</h3>
+                    <p>Check the structural format of CIN and LLPIN identifiers.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon purple">⌘</div>
+                    <h3>Smart decoding</h3>
+                    <p>Extract available state, year and company-type information.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon green">↗</div>
+                    <h3>Clear error reporting</h3>
+                    <p>Understand incorrect lengths, structures and unknown codes.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon orange">↓</div>
+                    <h3>CSV export</h3>
+                    <p>Export analysis results for further review and reporting.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon blue">▣</div>
+                    <h3>Responsive design</h3>
+                    <p>Use the application on desktop, tablet and mobile screens.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon purple">◎</div>
+                    <h3>Batch processing</h3>
+                    <p>Analyze multiple identifiers in a single submission.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-section" id="about">
+            <div>
+                <span class="section-kicker">ABOUT FILESURE</span>
+                <h2>Clarity starts with better data.</h2>
+                <p>
+                    FileSure is a format-analysis tool designed to help users
+                    understand the structure of Indian company and LLP identifiers.
+                    It does not replace official MCA records or legal verification.
+                </p>
+            </div>
+            <div class="about-mark">FS<span>.</span></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="footer-brand" href="#">FileSure<span>.</span></a>
+        <p>Built for clarity. Designed for better data understanding.</p>
+        <p class="footer-note">An independent format-analysis project · Not affiliated with MCA</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
